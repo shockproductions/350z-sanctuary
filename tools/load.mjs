@@ -5,7 +5,7 @@ register('data:text/javascript,' + encodeURIComponent(`export async function res
 export const { S } = await import('../app/shapes.js');
 export const load = async id => (await import(`../cars/${id}/car.js`)).default;
 const only = process.argv.slice(2);   // optional: car ids and engine keys, e.g. "z33 hr", to run parts of a check side by side
-const ids = readdirSync(new URL('../cars/', import.meta.url)), pick = ids.filter(id => only.includes(id)), eng = only.filter(x => !ids.includes(x));
+export const ids = readdirSync(new URL('../cars/', import.meta.url)), pick = ids.filter(id => only.includes(id)), eng = only.filter(x => !ids.includes(x));
 export const cars = () => Promise.all((pick.length ? pick : ids).map(load));
 /** Every allowed engine and gearbox, with the first brakes + right-hand drive and the last brakes + left-hand drive. */
 export function variants(car) {

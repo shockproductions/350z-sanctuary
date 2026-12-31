@@ -4,7 +4,7 @@ import { Sim } from './sim.js';
 import { Search } from './search.js';
 
 // url = the published site of a car that this copy does not include. data-cars on <html> lists the cars that it does.
-const CARS = { z33: { name: 'Nissan 350Z', url: 'https://shockproductions.github.io/350z-sanctuary/', load: () => import('../cars/z33/car.js') }, z34: { name: 'Nissan 370Z' } };
+const CARS = { z33: { name: 'Nissan 350Z', url: 'https://shockproductions.github.io/350z-sanctuary/', load: () => import('../cars/z33/car.js') }, z34: { name: 'Nissan 370Z', url: 'https://shockproductions.github.io/370z-sanctuary/', load: () => import('../cars/z34/car.js') } };
 const HERE = document.documentElement.dataset.cars?.split(' '); for (const [k, v] of Object.entries(CARS)) if (HERE && !HERE.includes(k)) delete v.load;
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('carx.' + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('carx.' + k, JSON.stringify(v)); } catch { /* private mode: nothing is kept */ } } };
@@ -68,7 +68,7 @@ function look() {
   labels();
 }
 const bodyFits = () => !['engine', 'gearbox', 'driveline'].includes(s.sec);
-function changed() { const n = new Set(['liners', 'rods', 'block', 'plenum', 'throttle', 'airbox', 'airfilter', 'intakepipe', 'maf', 'knock']); const hr = [opts.engine, s.cmp].includes('hr'), de = [opts.engine, s.cmp].includes('de'); return [...(hr ? n : []), ...(de ? ['exsprockets', 'frontcover'] : [])]; }
+const changed = () => car.changed(opts.engine, s.cmp);
 function labels() {
   let L = [];
   if (inspect() && s.shellView === 'paint' && !s.part || s.mode === 'compare') L = [];
@@ -184,10 +184,10 @@ function bars() {
   $('#names').innerHTML = s.mode === 'compare' ? `<span>${car.engineName(opts.engine)}</span><span>${car.engineName(s.cmp)}</span>` : '';
   if (normal && c) {
     if (['engine', 'gearbox', 'spin', 'rpm'].includes(c)) t += `<label class="box">Engine speed<input type="range" id="rpm" min="4" max="120" value="${sim.rpm}"><span id="rpmv">${sim.rpm} rpm</span></label>`;
-    if (c === 'gearbox' || c === 'spin') t += `<div class="box">Gear ${Object.keys(data.ratios).sort((a, b) => '123456NR'.indexOf(a) - '123456NR'.indexOf(b)).map(g => `<button class="btn" data-a="gear" data-v="${g}" aria-pressed="${sim.st.gear === g}">${g}</button>`).join('')}</div>`;
+    if (c === 'gearbox' || c === 'spin') t += `<div class="box">Gear ${Object.keys(data.ratios).sort((a, b) => '1234567NR'.indexOf(a) - '1234567NR'.indexOf(b)).map(g => `<button class="btn" data-a="gear" data-v="${g}" aria-pressed="${sim.st.gear === g}">${g}</button>`).join('')}</div>`;
     if (c === 'gearbox') { const r = data.ratios[sim.st.gear]; t += `<div class="box"><small>${r ? `${Math.abs(r).toFixed(3)} : 1. The output turns ${Math.abs(r) > 1.001 ? 'slower than' : Math.abs(r) < .999 ? 'faster than' : 'as fast as'} the engine${r < 0 ? ' and backwards' : ''}.` : 'Neutral. No gear is locked to the output.'}</small></div>`; }
     const sl = { bounce: ['Wheel travel', -1], steer: ['Steering', -1], pedal: ['Brake pedal', 0] }[c]; if (sl) t += `<label class="box">${sl[0]}<input type="range" id="slide" data-k="${c}" min="${sl[1]}" max="1" step=".01" value="${sim.st[c]}"></label>`;
-    if (c === 'engine') { const v = car.vtc(opts), e = sim.goal.adv; t += `<div class="box">Valve timing <button class="btn" data-a="vtc" data-v="0" aria-pressed="${!e}">${v[0]}</button><button class="btn" data-a="vtc" data-v="1" aria-pressed="${!!e}">${v[1]}</button><small>${v[2][e ? 1 : 0]}</small></div>`; if (s.mode !== 'quiz') t += Object.entries(data.flows).map(([k, f]) => `<button class="btn" data-a="flow" data-v="${k}" aria-pressed="${!!s.flows[k]}"><span class="sw" style="background:${f.color}"></span>${k}</button>`).join(''); }
+    if (c === 'engine') { const v = car.vtc(opts), e = sim.goal.adv; t += `<div class="box">${car.vtcName || 'Valve timing'} <button class="btn" data-a="vtc" data-v="0" aria-pressed="${!e}">${v[0]}</button><button class="btn" data-a="vtc" data-v="1" aria-pressed="${!!e}">${v[1]}</button><small>${v[2][e ? 1 : 0]}</small></div>`; if (s.mode !== 'quiz') t += Object.entries(data.flows).map(([k, f]) => `<button class="btn" data-a="flow" data-v="${k}" aria-pressed="${!!s.flows[k]}"><span class="sw" style="background:${f.color}"></span>${k}</button>`).join(''); }
   }
   const btn = (a, x, label) => `<button class="btn" data-a="${a}" aria-pressed="${!!x}">${label}</button>`;
   const covers = () => s.mode === 'browse' && car.covers?.some(id => s.sec === 'car' || byId.get(id)?.s === s.sec) ? btn('covers', s.covers, 'Covers') : '';
@@ -205,7 +205,7 @@ const act = {
     if (v === s.mode && !['browse', 'lesson', 'quiz'].includes(v)) v = 'browse';
     s.mode = v; s.q = ''; s.sym = null; s.insp = null; s.part = v === 'browse' ? s.part : null; s.explode = 0; s.cut = ''; s.shellView = 'paint';
     if (v === 'lesson') { if (s.sec === 'car') s.sec = 'engine'; s.part = secParts(s.sec)[0].id; s.group = byId.get(s.part).g; }
-    if (v === 'quiz') newQuiz(); if (v === 'compare') s.cmp = car.options[0].values.find(x => x[0] !== opts.engine && (x[0] === 'hr' || opts.engine === 'hr'))[0]; if (v === 'mycar') s.item = null;
+    if (v === 'quiz') newQuiz(); if (v === 'compare') s.cmp = car.compareWith(opts.engine); if (v === 'mycar') s.item = null;
     go({ fly: true, dir: v === 'compare' ? car.sections[0].dir : undefined });
   },
   close: () => { s.mode = 'browse'; s.part = null; s.sym = null; go({ fly: true }); },

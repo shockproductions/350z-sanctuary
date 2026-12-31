@@ -300,6 +300,33 @@ elock: electronic steering lock, steering lock, eslc, elock, steering lock failu
 startbutton: push button start, start stop button, ignition switch, start button, keyless start
 srm: synchrorev match, rev match, rev matching, s mode, auto blip, heel and toe
 hoodlatch: bonnet latch, hood release, bonnet release, bonnet lock, open bonnet, open hood
+vvelcams: vvel, variable valve lift, output cam, rocker cam, swing cam
+vvelcontrol: vvel, control shaft, eccentric shaft, valve lift
+vvelladder: vvel, vvel ladder, ladder frame, valve lift, vvel assembly
+vvelactuator: vvel motor, vvel actuator, valve lift motor, P1090, P1093
+vvelsensor: vvel sensor, control shaft sensor, lift sensor, P1089, P1092
+vvelmodule: vvel module, vvel control module, valve lift computer
+vtccovers: cam cover front, vtc cover, cam sprocket cover, timing cover
+oiltemp: oil temperature sensor, oil temp gauge, hot oil, oil overheating
+covertrim: engine cover, silver panel, badge, dress up
+evapport: green cap, evap port, smoke test port, leak test, service port
+fsubstay: subframe brace, cradle brace, front stay
+rpinstay: rear subframe brace, pin stay, subframe bar
+rdiag: diagonal brace, rear underbody brace, stiffener
+fdamper: body damper, performance damper, yamaha damper, nismo damper
+rdamper: body damper, performance damper, yamaha damper, nismo damper
+rackstay: steering rack brace, rack mount, steering clunk
+boostersensor: brake vacuum sensor, booster pressure sensor, hard pedal
+tankprotector: tank shield, tank heat shield, fuel tank cover
+resonators: resonator, mid muffler, exhaust drone, resonator delete, straight pipe, cat back
+gearpossensor: synchrorev match, rev match, s mode, gear position sensor, auto blip
+inputspeedsensor: synchrorev match, rev match, s mode, input speed sensor
+atoverflow: automatic fluid level, transmission fluid check, overflow plug, matic s, atf fill
+hoodprop: hood prop, bonnet stay, hood support rod, bonnet strut
+glovebox: glove compartment, glovebox latch, glove box
+parcelbox: storage bin, cubby, behind seat, rear storage
+drl: daytime running lights, led strips, bumper lights
+acamp: climate control module, ac computer, hvac control unit
 `;
 export const KEYWORDS = Object.fromEntries(raw.trim().split('\n').map(l => { const i = l.indexOf(':'); return [l.slice(0, i), l.slice(i + 1).trim()]; }));
 
@@ -337,4 +364,9 @@ export const SYMPTOM_WORDS = {
   'Wet floor on the passenger side': 'water leak, water in footwell, damp carpet, leaking inside, rain gets in, mouldy smell',
   'Fuel gauge is wrong or car cuts out in corners': 'fuel starvation, gas gauge wrong, stuck fuel gauge, fuel light, runs out of fuel',
   'Rattle from under the car': 'exhaust rattle, metallic rattle, buzzing noise, heat shield rattle, tinny noise',
+  'Start button does nothing': 'push button dead, press start nothing happens, steering lock failure, esclock, yellow key light, car locked won’t start, no crank no click',
+  'Low oil pressure or limp mode': 'oil gallery gasket, oil light, low oil pressure, reduced power, P0011, P0021, engine rattle hot',
+  'Oil gets too hot': 'oil temp high, overheating on track, oil cooler, engine cuts power, 280 degrees, limp mode track',
+  'Click from the rear when pulling away': 'rear axle click, clicking noise, axle nut, ticking when moving off, drive shaft click',
+  'Rev matching does not work': 'synchrorev match, s mode, auto blip, rev match fault, s light flashing',
 };

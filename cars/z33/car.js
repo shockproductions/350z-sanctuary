@@ -50,6 +50,9 @@ export default {
   covers: ['enginecover', 'batterylid', 'brakelid', 'radpanel'],                      // lids that hide other parts
   bay: ['radpanel', 'headlights', 'batterylid', 'brakelid', 'enginecover', 'fbrace'],  // what the bonnet-open view frames
   credit: 'Body model: “<a href="https://sketchfab.com/3d-models/toon-japan-nissan-350z-c59fd84ed93647689321a49e756a956e" target="_blank" rel="noopener">TOON Japan : Nissan 350Z</a>” by <a href="https://sketchfab.com/LePointBAT" target="_blank" rel="noopener">LePoint_BAT</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changed: rescaled, converted, materials renamed, and mirrored in the see-through view for right-hand drive. All other parts were made for this site.',
+  compareWith: e => e === 'hr' ? 'de' : 'hr',                                         // engine shown first in the comparison
+  /** Parts to highlight when two engines are compared. */
+  changed: (a, b) => { const e = [a, b], n = ['liners', 'rods', 'block', 'plenum', 'throttle', 'airbox', 'airfilter', 'intakepipe', 'maf', 'knock']; return [...(e.includes('hr') ? n : []), ...(e.includes('de') ? ['exsprockets', 'frontcover'] : [])]; },
   specNote: 'Power and torque depend on the market and the test method. Check capacities against the service manual for your car.',
   paints: [['Sunset orange', '#b4481b'], ['Blue', '#1d3f78'], ['Black', '#141416'], ['Silver', '#a9adb0'], ['Dark grey', '#4a4e52'], ['White', '#e6e6e0'], ['Red', '#8e1420'], ['Burgundy', '#4a1a20'], ['Yellow', '#d8a812']],
 
