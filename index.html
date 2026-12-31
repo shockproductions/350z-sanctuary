@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-cars="z33">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>350Z Sanctuary</title>
+<meta name="description" content="Interactive 3D Nissan 350Z: explore about 270 parts, see where they sit, what they do and what goes wrong. With lessons, quizzes, a symptom finder and a buying checklist.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23d4521a' d='M5 6h22L13 22h14l-3 5H4L18 11H5z'/></svg>">
+<link rel="stylesheet" href="app/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<header>
+  <div class="title"><select id="car" aria-label="Car"></select></div>
+  <div id="opts"></div>
+  <nav id="tools" aria-label="Tools"></nav>
+</header>
+<nav id="sections" aria-label="Sections"></nav>
+<main>
+  <aside id="left" aria-label="Parts"></aside>
+  <section id="view" aria-label="3D model. Drag to rotate, use the wheel to zoom, click a part to select it.">
+    <svg aria-hidden="true"></svg>
+    <div class="tags"></div>
+    <div class="tools-top" id="top"></div>
+    <div id="names"></div>
+    <div id="load" role="status" hidden><span></span><i></i></div>
+    <div id="tip" hidden></div>
+    <div class="tools" id="bar"></div>
+  </section>
+  <aside id="right" aria-label="Description" aria-live="polite"></aside>
+</main>
+<noscript>This page needs JavaScript.</noscript>
+<script type="module" src="app/main.js"></script>
+</body>
+</html>
