@@ -4,7 +4,7 @@ import { Sim } from './sim.js';
 import { Search } from './search.js';
 
 // url = the published site of a car that this copy does not include. data-cars on <html> lists the cars that it does.
-const CARS = { z33: { name: 'Nissan 350Z', url: 'https://shockproductions.github.io/350z-sanctuary/', load: () => import('../cars/z33/car.js') }, z34: { name: 'Nissan 370Z', url: 'https://shockproductions.github.io/370z-sanctuary/', load: () => import('../cars/z34/car.js') } };
+const CARS = { z33: { name: 'Nissan 350Z', url: 'https://shockproductions.github.io/350z-sanctuary/', load: () => import('../cars/z33/car.js') }, z34: { name: 'Nissan 370Z', url: 'https://shockproductions.github.io/370z-sanctuary/', load: () => import('../cars/z34/car.js') }, rz34: { name: 'Nissan Z', url: 'https://shockproductions.github.io/nissan-z-sanctuary/', load: () => import('../cars/rz34/car.js') } };
 const HERE = document.documentElement.dataset.cars?.split(' '); for (const [k, v] of Object.entries(CARS)) if (HERE && !HERE.includes(k)) delete v.load;
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('carx.' + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('carx.' + k, JSON.stringify(v)); } catch { /* private mode: nothing is kept */ } } };
@@ -39,7 +39,7 @@ function visible() {
   return (s.sec === 'car' ? data.parts : secParts(s.sec)).filter(p => s.covers || s.mode !== 'browse' || p.id === s.part || !car.covers?.includes(p.id)).map(p => p.id);
 }
 async function go({ fly = false, dir, quick = false } = {}) {
-  const my = ++seq; document.title = `${s.part ? byId.get(s.part).name + ' · ' : ''}${car.name} Sanctuary`; hash(); ui();
+  const my = ++seq; document.title = `${s.part ? byId.get(s.part).name + ' · ' : ''}${car.title || car.name} Sanctuary`; hash(); ui();
   if (s.mode === 'compare') { const o = { ...opts, engine: s.cmp }; const d = s.cmpData = car.build(o); viewer.use(key(opts), data.parts); viewer.b = viewer.model(key(o), d.parts); viewer.b.root.visible = true; viewer.m.ids = new Set(secIds(data)); viewer.b.ids = new Set(secIds(d)); }
   else { if (viewer.b) { viewer.b.root.visible = false; delete viewer.b.ids; viewer.b = null; } delete viewer.m.ids; }
   const ids = visible(), load = $('#load'), t = setTimeout(() => { if (my === seq) load.hidden = false; }, 120); load.firstElementChild.textContent = 'Building ' + (s.sec === 'car' || s.mode !== 'browse' ? 'the car' : sec().name.toLowerCase());
@@ -184,7 +184,7 @@ function bars() {
   $('#names').innerHTML = s.mode === 'compare' ? `<span>${car.engineName(opts.engine)}</span><span>${car.engineName(s.cmp)}</span>` : '';
   if (normal && c) {
     if (['engine', 'gearbox', 'spin', 'rpm'].includes(c)) t += `<label class="box">Engine speed<input type="range" id="rpm" min="4" max="120" value="${sim.rpm}"><span id="rpmv">${sim.rpm} rpm</span></label>`;
-    if (c === 'gearbox' || c === 'spin') t += `<div class="box">Gear ${Object.keys(data.ratios).sort((a, b) => '1234567NR'.indexOf(a) - '1234567NR'.indexOf(b)).map(g => `<button class="btn" data-a="gear" data-v="${g}" aria-pressed="${sim.st.gear === g}">${g}</button>`).join('')}</div>`;
+    if (c === 'gearbox' || c === 'spin') t += `<div class="box">Gear ${Object.keys(data.ratios).sort((a, b) => '123456789NR'.indexOf(a) - '123456789NR'.indexOf(b)).map(g => `<button class="btn" data-a="gear" data-v="${g}" aria-pressed="${sim.st.gear === g}">${g}</button>`).join('')}</div>`;
     if (c === 'gearbox') { const r = data.ratios[sim.st.gear]; t += `<div class="box"><small>${r ? `${Math.abs(r).toFixed(3)} : 1. The output turns ${Math.abs(r) > 1.001 ? 'slower than' : Math.abs(r) < .999 ? 'faster than' : 'as fast as'} the engine${r < 0 ? ' and backwards' : ''}.` : 'Neutral. No gear is locked to the output.'}</small></div>`; }
     const sl = { bounce: ['Wheel travel', -1], steer: ['Steering', -1], pedal: ['Brake pedal', 0] }[c]; if (sl) t += `<label class="box">${sl[0]}<input type="range" id="slide" data-k="${c}" min="${sl[1]}" max="1" step=".01" value="${sim.st[c]}"></label>`;
     if (c === 'engine') { const v = car.vtc(opts), e = sim.goal.adv; t += `<div class="box">${car.vtcName || 'Valve timing'} <button class="btn" data-a="vtc" data-v="0" aria-pressed="${!e}">${v[0]}</button><button class="btn" data-a="vtc" data-v="1" aria-pressed="${!!e}">${v[1]}</button><small>${v[2][e ? 1 : 0]}</small></div>`; if (s.mode !== 'quiz') t += Object.entries(data.flows).map(([k, f]) => `<button class="btn" data-a="flow" data-v="${k}" aria-pressed="${!!s.flows[k]}"><span class="sw" style="background:${f.color}"></span>${k}</button>`).join(''); }

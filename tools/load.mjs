@@ -9,7 +9,7 @@ export const ids = readdirSync(new URL('../cars/', import.meta.url)), pick = ids
 export const cars = () => Promise.all((pick.length ? pick : ids).map(load));
 /** Every allowed engine and gearbox, with the first brakes + right-hand drive and the last brakes + left-hand drive. */
 export function variants(car) {
-  const v = k => car.options.find(o => o.key === k).values.map(x => x[0]), B = v('brakes'), out = [];
-  for (const engine of v('engine').filter(e => !eng.length || eng.includes(e))) for (const box of v('box')) for (const [brakes, drive] of [[B[0], 'rhd'], [B.at(-1), 'lhd']]) { const o = { engine, box, brakes, drive }; if (Object.keys(o).every(k => car.allowed(o, k, o[k]))) out.push(o); }
+  const v = k => car.options.find(o => o.key === k).values.map(x => x[0]), out = [];
+  for (const engine of v('engine').filter(e => !eng.length || eng.includes(e))) { const B = v('brakes').filter(b => car.allowed({ engine }, 'brakes', b)); for (const box of v('box')) for (const [brakes, drive] of [[B[0], 'rhd'], [B.at(-1), 'lhd']]) { const o = { engine, box, brakes, drive }; if (Object.keys(o).every(k => car.allowed(o, k, o[k]))) out.push(o); } }
   return out;
 }

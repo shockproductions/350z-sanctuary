@@ -300,6 +300,27 @@ elock: electronic steering lock, steering lock, eslc, elock, steering lock failu
 startbutton: push button start, start stop button, ignition switch, start button, keyless start
 srm: synchrorev match, rev match, rev matching, s mode, auto blip, heel and toe
 hoodlatch: bonnet latch, hood release, bonnet release, bonnet lock, open bonnet, open hood
+turbos: turbo, turbocharger, twin turbo, turbo noise, turbo whistle, blown turbo, turbo upgrade, boost, blue smoke, hot side
+compressors: turbo inlet, compressor side, cold side, snail, turbo housing, compressor surge, flutter
+turbowheels: impeller, turbine wheel, compressor wheel, shaft play, turbo shaft, turbo blades
+wastegate: waste gate, wastegate actuator, boost control, overboost, underboost, boost creep, wastegate rattle, P0234, P0299
+turbospeed: turbo speed sensor, turbine speed, turbo rpm, turbo speed gauge
+turbolines: turbo oil feed, oil return, turbo coolant line, oil leak turbo, turbo oil line
+chargepipes: boost pipe, charge pipe, intercooler pipe, boost hose, popped off pipe, boost leak, hissing, hot pipe, blow off valve, P0299
+intercoolers: inter cooler, charge air cooler, air to water, water to air, heat soak, intake air temperature, hot intake, fmic, cac
+boostsensor: map sensor, boost pressure sensor, manifold pressure, iat, charge air temperature, tmap, boost gauge
+ltradiator: heat exchanger, heat exchanger upgrade, low temperature radiator, front radiator, second radiator, intercooler radiator
+icpump: heat exchanger pump, intercooler pump, electric water pump, coolant pump intercooler, second water pump
+ichoses: intercooler hose, heat exchanger hose, water lines, coolant hose
+icreservoir: second coolant tank, two coolant tanks, intercooler coolant, heat exchanger fluid, other coolant reservoir, top up
+epsmotor: electric power steering, eps, steering motor, power steering, heavy steering, steering assist, steering warning light
+pedsensors: pedestrian sensor, bumper sensor, recall, pop up hood sensor
+hoodpopup: pop up hood, pop up bonnet, active bonnet, hood lifter, pedestrian protection, bonnet airbag, recall
+frontradar: radar, adaptive cruise, acc, emergency braking, aeb, front radar blocked, cruise control, distance sensor
+frontcamera: lane departure, lane camera, windshield camera, mirror camera, propilot, lane warning, camera calibration
+siderradar: blind spot, blind spot monitor, bsm, bsw, cross traffic, rear radar
+parksensors: parking sensor, beeper, sonar, park assist, reversing sensors, ultrasonic
+rearcamera: reverse camera, backup camera, reversing camera, back up cam, rear view
 vvelcams: vvel, variable valve lift, output cam, rocker cam, swing cam
 vvelcontrol: vvel, control shaft, eccentric shaft, valve lift
 vvelladder: vvel, vvel ladder, ladder frame, valve lift, vvel assembly
@@ -364,6 +385,16 @@ export const SYMPTOM_WORDS = {
   'Wet floor on the passenger side': 'water leak, water in footwell, damp carpet, leaking inside, rain gets in, mouldy smell',
   'Fuel gauge is wrong or car cuts out in corners': 'fuel starvation, gas gauge wrong, stuck fuel gauge, fuel light, runs out of fuel',
   'Rattle from under the car': 'exhaust rattle, metallic rattle, buzzing noise, heat shield rattle, tinny noise',
+  'Low boost or no power': 'no boost, loss of power, limp mode, underboost, turbo not working, slow, sluggish, no power, check engine light, P0299, P0234',
+  'Full power once, then weaker each time': 'heat soak, hot intercooler, loses power when hot, loses power on track, intake temps high, power drops in traffic',
+  'Low oil pressure or oil light': 'oil light, oil lamp, red oil light, low oil pressure, oil pressure solenoid, oil pump solenoid',
+  'Whine or whistle that follows the revs': 'turbo whine, turbo whistle, whistling, whining noise, siren, supercharger noise, engine whine',
+  'Notchy or grinding shifts': 'gearbox grinding, crunching gears, notchy, hard to shift, stiff shifter, wont go into gear, cold gearbox',
+  'Car rolls in P': 'rolls in park, roll away, parking pawl, wont hold in park, recall',
+  'Chatter from the rear in tight turns': 'lsd chatter, diff noise, grinding in car park, binding when turning, diff clunk, rear shudder',
+  'Steering is suddenly heavy': 'hard to turn, stiff steering, power steering failure, steering warning light, eps light, no power steering',
+  'Driver assistance is switched off': 'front radar blocked, cruise control not working, adaptive cruise off, emergency braking off, blind spot off, warning lights',
+  'Bonnet warning or raised bonnet': 'hood popped up, bonnet popped up, pop up hood warning, hood raised, bonnet warning light',
   'Start button does nothing': 'push button dead, press start nothing happens, steering lock failure, esclock, yellow key light, car locked won’t start, no crank no click',
   'Low oil pressure or limp mode': 'oil gallery gasket, oil light, low oil pressure, reduced power, P0011, P0021, engine rattle hot',
   'Oil gets too hot': 'oil temp high, overheating on track, oil cooler, engine cuts power, 280 degrees, limp mode track',
